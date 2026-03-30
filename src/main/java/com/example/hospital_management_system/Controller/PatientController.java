@@ -1,0 +1,37 @@
+package com.example.hospital_management_system.Controller;
+
+import com.example.hospital_management_system.entity.Patient;
+import com.example.hospital_management_system.service.PatientService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/patients")
+@RequiredArgsConstructor
+public class PatientController {
+
+    private final PatientService patientService;
+
+    @PostMapping
+    public Patient createPatient(@RequestBody Patient patient) {
+        return patientService.createPatient(patient);
+    }
+
+    @GetMapping
+    public List<Patient> getAllPatients() {
+        return patientService.getAllPatients();
+    }
+
+    @GetMapping("/{id}")
+    public Patient getPatientById(@PathVariable Long id) {
+        return patientService.getPatientById(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletePatient(@PathVariable Long id) {
+        patientService.deletePatient(id);
+        return "Patient deleted successfully";
+    }
+}

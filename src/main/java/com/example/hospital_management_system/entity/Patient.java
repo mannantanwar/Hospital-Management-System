@@ -1,5 +1,6 @@
 package com.example.hospital_management_system.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -30,6 +31,7 @@ public class Patient {
     private String address;
     private LocalDate dob;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "patient",cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Appointment> appointments= new ArrayList<>();
 
