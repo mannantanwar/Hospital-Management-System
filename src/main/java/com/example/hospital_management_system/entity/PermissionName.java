@@ -1,0 +1,23 @@
+package com.example.hospital_management_system.entity;
+
+public enum PermissionName {
+    DEPARTMENT_CREATE,
+    DEPARTMENT_READ,
+    DEPARTMENT_UPDATE,
+    DEPARTMENT_DELETE,
+
+    DOCTOR_CREATE,
+    DOCTOR_READ,
+    DOCTOR_UPDATE,
+    DOCTOR_DELETE,
+
+    PATIENT_CREATE,
+    PATIENT_READ,
+    PATIENT_UPDATE,
+    PATIENT_DELETE,
+
+    APPOINTMENT_CREATE,
+    APPOINTMENT_READ,
+    APPOINTMENT_UPDATE,
+    APPOINTMENT_DELETE
+}

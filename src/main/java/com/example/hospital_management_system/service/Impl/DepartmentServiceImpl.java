@@ -1,5 +1,7 @@
 package com.example.hospital_management_system.service.Impl;
 import com.example.hospital_management_system.entity.Department;
+import com.example.hospital_management_system.exception.DuplicateResourceException;
+import com.example.hospital_management_system.exception.ResourceNotFoundException;
 import com.example.hospital_management_system.repository.DepartmentRepository;
 import com.example.hospital_management_system.service.DepartmentService;
 import lombok.RequiredArgsConstructor;
@@ -9,11 +11,16 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class DepartmentServiceImplementation implements DepartmentService {
+public class DepartmentServiceImpl implements DepartmentService {
     private final DepartmentRepository departmentRepository;
 
     @Override
     public Department createDepartment(Department department) {
+        departmentRepository.findByName(department.getName())
+                .ifPresent(d -> {
+                    throw new DuplicateResourceException("Department already exists with name: " + department.getName());
+                });
+
         return departmentRepository.save(department);
     }
 
@@ -24,7 +31,7 @@ public class DepartmentServiceImplementation implements DepartmentService {
 
     @Override
     public Department getDepartmentById(Long id) {
-        return departmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
+        return departmentRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Department not found with id: " + id));
     }
 
     @Override
